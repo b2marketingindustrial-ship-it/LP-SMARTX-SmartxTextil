@@ -43,7 +43,7 @@ URL final prevista: `https://lp.smartx.com.br/rfid-industria-textil` (o `vercel.
 
 ## Rastreamento (`data-cta`, para configurar no GTM/GA4)
 
-`header-solucoes` (link do header, "Ver as soluções") · `aplicacoes-cta` · `solucoes-etiquetas` · `solucoes-conferencia` · `solucoes-inventario` · `solucoes-sistema` · `mesa-cta` · `segmentos-cta` · `processo-cta` · `diferenciais-cta` · `perguntas-cta`
+`header-solucoes` (link do header, "Ver as soluções") · `aplicacoes-cta` · `solucoes-etiquetas` · `solucoes-conferencia` · `solucoes-inventario` · `solucoes-sistema` · `mesa-cta` · `segmentos-cta` · `processo-cta` · `diferenciais-cta` · `perguntas-cta` · `cotacao-cta` (botão "Falar com especialista" da cotação)
 
 ## Configuração (bloco `CONFIG` no `<script>` final)
 

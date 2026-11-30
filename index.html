@@ -713,6 +713,10 @@ main>section:not(.hero)::before{border-radius:0!important}
 #segmentos>.wrap{border-top:0!important;padding-top:0!important}
 /* Prova no celular: números empilhados com divisória horizontal */
 @media (max-width:720px){.proof .stat{flex:1 1 100%!important;padding:16px 0!important;border-left:0!important;border-top:1px solid #d3d6db!important}.proof .stat:first-child{border-top:0!important;padding-top:0!important}}
+/* Cotação: CTA grafite na coluna de texto (padrão B2 4.1.4: não compete com o envio do formulário) */
+.cot-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn-dark{background:#16181d!important;color:#fff!important;box-shadow:0 14px 28px -14px rgba(0,0,0,.5)!important}
+.btn-dark:hover{background:#2b2f37!important}
 </style>
 </head>
 <body>
@@ -1168,7 +1172,8 @@ main>section:not(.hero)::before{border-radius:0!important}
       <span class="eyebrow">Cotação</span>
       <h2 id="h-contato">Envie seu cenário e receba uma proposta RFID para a sua operação</h2>
       <p class="lead">Conte como é a sua operação: tipo de peça, volume e etapa. A Smartx indica etiquetas, leitores e integração.</p>
-      <ul class="cot-seals" aria-label="Selos de confiança"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Desde 2004 em RFID</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Fabricação própria</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Cobertura técnica nacional</li></ul>
+      <div class="cot-actions"><button type="button" class="btn btn-dark btn-slave-whats" data-cta="cotacao-cta">Falar com especialista <svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+        <ul class="cot-seals" aria-label="Selos de confiança"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Desde 2004 em RFID</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Fabricação própria</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Cobertura técnica nacional</li></ul>
     </div>
     <div class="lead-box rv">
       <!-- SHORTCODE DO FORMULÁRIO (plugin). Decisão do cliente: sem formulário próprio e sem WhatsApp. -->
