@@ -358,9 +358,6 @@ main>section:not(.hero):not(.dark):not(.soft):not(.proof){background:radial-grad
 .data li{padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--line-dark)}
 .data b{display:block;color:#fff;font-size:.95rem}
 .data small{color:var(--muted-dark);font-size:.85rem}
-.form-card{background:#fff;color:var(--text);border-radius:24px;padding:32px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
-.dark .form-card h3{font-size:1.35rem;color:var(--ink)}
-.dark .form-card .lead{font-size:.98rem;margin-bottom:20px;color:var(--muted)}
 
 
 /* ===== REVELAR ===== */
@@ -392,7 +389,6 @@ main>section:not(.hero):not(.dark):not(.soft):not(.proof){background:radial-grad
   .marquee-track{gap:14px}
   .proof-title{font-size:.74rem;letter-spacing:.1em;gap:10px}
   .proof-title::before,.proof-title::after{width:18px}
-  .form-card{padding:22px}
   .cap th,.cap td{padding:14px 14px}
 }
 @media (max-width:420px){.difs{grid-template-columns:1fr}}
@@ -548,23 +544,8 @@ main>section:not(.dark):not(.hero):has(+section:not(.dark))::after,main>section:
 @media (max-width:760px){#etapas .stp::after{display:none}#etapas .steps{gap:14px}}
 
 /* ===== PADRÃO B2: header, chat do hero, slots de shortcode, CTAs de seção e rodapé ===== */
-.site-header{position:sticky;top:0;z-index:50;background:#141414;border-bottom:1px solid rgba(246,178,27,.45)}
-.head{max-width:1600px;margin:0 auto;padding:10px clamp(20px,3.5vw,56px);display:flex;align-items:center;justify-content:space-between;gap:clamp(12px,2vw,28px)}
-.brand-plate{align-self:flex-start;flex:none;display:flex;align-items:center;margin:-10px 0 -48px;padding:clamp(22px,2.4vw,36px) clamp(18px,2vw,30px) clamp(18px,2vw,28px);border-radius:0 0 14px 14px;background:#fff;box-shadow:0 10px 24px -10px rgba(0,0,0,.55)}
-.brand-plate img{width:clamp(120px,11vw,196px);height:auto}
-.head-tag{display:none;flex:1;text-align:center;font:800 15px/1.2 var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:#fff}
-.site-header .btn{min-height:42px;padding:0 16px;font-size:.85rem;border:1.5px solid rgba(255,255,255,.85)}
-.site-header .btn:hover{background:rgba(255,255,255,.06)}
-@media (min-width:640px){.head-tag{display:block}.site-header .btn{min-height:46px;padding:0 24px;font-size:.98rem}}
-@media (min-width:1024px){.head-tag{font-size:17px}}
 
 .hero-chat{width:100%;min-width:0;align-self:center}
-.slot-ph{display:none;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:24px;text-align:center;font-size:13px}
-.shortcode-slot:empty+.slot-ph{display:flex}
-.slot-ph b{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--x-deep)}
-.slot-ph.dark{min-height:430px;border:1px dashed rgba(255,255,255,.35);border-radius:14px;background:rgba(20,20,20,.8);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:rgba(255,255,255,.7)}
-.slot-ph.dark b{color:var(--x)}
-.slot-ph.light{min-height:520px;border:1px dashed rgba(20,20,20,.25);border-radius:18px;background:#fff;color:var(--muted)}
 
 .sec-cta{display:flex;justify-content:center;margin-top:clamp(32px,4vw,48px)}
 .line-cta{margin-top:22px}
@@ -579,6 +560,29 @@ main>section:not(.dark):not(.hero):has(+section:not(.dark))::after,main>section:
 .foot a:hover{color:var(--x)}
 @media (min-width:1024px){.foot{flex-direction:row;justify-content:space-between;gap:32px;text-align:left}.foot address{white-space:nowrap}}
 main>section:last-child{padding-bottom:clamp(64px,9vw,112px)}
+
+/* ===== Header (referência Safemine): barra branca, filete no topo, logo, frase com selo e CTA ===== */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(20,20,20,.08);transition:box-shadow .25s ease}
+.site-header[data-scrolled]{box-shadow:0 14px 30px -20px rgba(20,20,20,.55)}
+.head-line{display:block;height:3px;background:linear-gradient(90deg,#ffc94d 0%,#f5a40c 40%,#1f2228 100%)}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px}
+.head-logo{display:flex;flex:none;align-items:center}
+.head-logo img{width:auto;height:22px}
+.head-tag{display:none;flex:1;align-items:center;justify-content:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.14em;line-height:1.2;text-transform:uppercase;color:#16181d}
+.head-seal{display:flex;flex:none;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:rgba(245,164,12,.14);color:#e08f00}
+.head-seal svg{width:16px;height:16px}
+.btn-head{display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:40px;padding:0 16px;border:0;border-radius:0;background:#f5a40c;color:#0e1013;font:inherit;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background-color .2s}
+.btn-head:hover{background:#ffb424}
+.btn-head .d{display:none}
+@media (min-width:640px){.head{gap:24px}.head-logo img{height:30px}.btn-head{min-height:44px;padding:0 26px;font-size:13px}.btn-head .m{display:none}.btn-head .d{display:inline}}
+@media (min-width:1024px){.head-tag{display:flex}}
+@media (prefers-reduced-motion:reduce){.site-header{transition:none}}
+
+/* ===== Largura de conteúdo padronizada nas 5 LPs: 1320px, margens 24px (celular) e 40px (desktop) ===== */
+:root{--page:1320px;--gutter:24px}
+@media (min-width:1024px){:root{--gutter:40px}}
+.wrap,.hero .wrap,.head,.foot{width:min(var(--page),100% - 2*var(--gutter));max-width:none;margin-inline:auto;padding-inline:0}
+.band-card{max-width:var(--page)}
 </style>
 </head>
 <body>
@@ -617,11 +621,12 @@ main>section:last-child{padding-bottom:clamp(64px,9vw,112px)}
 </svg>
 
 <!-- ===== HEADER ===== -->
-<header class="site-header">
+<header class="site-header" data-header>
+  <span class="head-line" aria-hidden="true"></span>
   <div class="head">
-    <a class="brand-plate" href="#topo" aria-label="Smartx — início"><img src="assets/logo-smartx-preto.webp" alt="Smartx" width="744" height="119" fetchpriority="low"></a>
-    <span class="head-tag">Tecnologia RFID para o setor têxtil</span>
-    <a class="btn btn-ghost" href="#solucoes" data-cta="header-solucoes">Ver as soluções</a>
+    <a class="head-logo" href="#topo" aria-label="Smartx — início"><img src="assets/logo-smartx-preto.webp" alt="Smartx" width="744" height="119" fetchpriority="low"></a>
+    <span class="head-tag"><span class="head-seal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Tecnologia RFID para o setor têxtil</span>
+    <a class="btn-head" href="#solucoes" data-cta="header-solucoes">Ver as soluções</a>
   </div>
 </header>
 
@@ -646,9 +651,8 @@ main>section:last-child{padding-bottom:clamp(64px,9vw,112px)}
         </figure>
       </div>
       <aside class="hero-chat" aria-label="Atendimento">
-        <!-- SHORTCODE DO CHAT (plugin de atendimento): cole o shortcode dentro do div abaixo. Vazio = placeholder tracejado. -->
-        <div class="shortcode-slot" id="shortcode-chat"></div>
-        <div class="slot-ph dark"><b>Espaço reservado</b><span>Shortcode — chat (300px)</span></div>
+        <!-- SHORTCODE DO CHAT (plugin de atendimento) -->
+        <div class="shortcode-slot" id="shortcode-chat">[atendimento_chat id="default"]</div>
       </aside>
     </div>
 
@@ -1030,14 +1034,9 @@ main>section:last-child{padding-bottom:clamp(64px,9vw,112px)}
         <li><b>Divergências</b><small>onde erram hoje</small></li>
       </ul>
     </div>
-    <div class="form-card rv">
-      <h3>Solicite sua cotação</h3>
-      <p class="lead">Preencha e um especialista Smartx entra em contato.</p>
-      <!-- SHORTCODE DO FORMULÁRIO (plugin): cole o shortcode dentro do div abaixo. Vazio = placeholder tracejado.
-           Decisão do cliente: sem formulário próprio e sem WhatsApp. Campos sugeridos para o plugin:
-           Nome · Empresa · E-mail · Telefone/WhatsApp · Solução de interesse · Informações adicionais. -->
-      <div class="shortcode-slot" id="shortcode-cotacao"></div>
-      <div class="slot-ph light"><b>Espaço reservado</b><span>Shortcode — formulário de cotação</span></div>
+    <div class="lead-box rv">
+      <!-- SHORTCODE DO FORMULÁRIO (plugin). Decisão do cliente: sem formulário próprio e sem WhatsApp. -->
+      <div class="shortcode-slot" id="shortcode-cotacao">[atendimento_form id="default-form"]</div>
     </div>
   </div>
 </section>
@@ -1098,6 +1097,11 @@ document.querySelectorAll('.faq details').forEach(function(d){ d.addEventListene
     els.forEach(function(el){io.observe(el)});
   } else { els.forEach(function(el){el.classList.add('in')}) }
 })();
+</script>
+<script>
+/* Header: sombra só depois que a página rola */
+(function(){ var h = document.querySelector('[data-header]'); if(!h) return;
+  var u = function(){ h.toggleAttribute('data-scrolled', scrollY > 8); }; u(); addEventListener('scroll', u, {passive:true}); })();
 </script>
 </body>
 </html>
