@@ -614,13 +614,105 @@ main>section:last-child{padding-bottom:clamp(64px,9vw,112px)}
    H1 56px · H2 44px · H3 card 20px / linha 25px / painel 32px · texto 16px · apoio 17px · eyebrow 12px (hero 15px) */
 body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif!important;font-size:16px!important}
 main h1{font-size:clamp(36px,3.9vw,56px)!important;line-height:1.07!important;letter-spacing:-.018em!important;font-weight:800!important}
-main h2:not(#h-dif){font-size:clamp(29px,3.4vw,44px)!important;line-height:1.12!important;letter-spacing:-.015em!important;font-weight:800!important}
+main h2{font-size:clamp(29px,3.4vw,44px)!important;line-height:1.12!important;letter-spacing:-.015em!important;font-weight:800!important}
 .app h3,.stp h3,.dif h3{font-size:20px!important;line-height:1.25!important;font-weight:800!important}
 .line h3,.origin h3{font-size:clamp(24px,2.2vw,32px)!important;line-height:1.15!important;font-weight:800!important}
 .eyebrow{font-size:12px!important;font-weight:800!important;letter-spacing:.16em!important;line-height:1.2!important}
 .hero .eyebrow{font-size:15px!important}
 .hero-lead,.hero .sub{font-size:clamp(17px,1.4vw,21px)!important;line-height:1.45!important}
 main .section-head p,main .head-left p,main .sec-head .lead,main .apps-head p,main .mesa-lead .lead{font-size:17px!important;line-height:1.6!important}
+
+/* ===================== DIREÇÃO VISUAL IGUAL NAS 5 LPs (revisão de 30/11/2026) ===================== */
+/* 1·2 Hero de ponta a ponta, cantos só embaixo; 3 colunas com texto mais largo */
+main>section.hero{margin:0!important;border-radius:0 0 40px 40px!important;overflow:hidden}
+@media (max-width:720px){main>section.hero{border-radius:0 0 24px 24px!important}}
+@media (min-width:1281px){.hero-inner{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr) 300px!important;gap:40px!important}}
+.hero h1 br{display:none}
+.hero-actions{display:flex;flex-wrap:wrap;gap:16px;margin-top:28px}
+/* 5·6 Seções em faixas retas, mesmo respiro, fundo alternado */
+main>section:not(.hero){margin:0!important;border-radius:0!important;box-shadow:none!important}
+main>section:not(.hero):not(.band){padding-top:96px!important;padding-bottom:96px!important}
+@media (max-width:720px){main>section:not(.hero):not(.band){padding-top:64px!important;padding-bottom:64px!important}}
+main>section.bgw{background:#fff!important}
+main>section.bgs{background:#f5f5f3!important}
+/* 7 Cabeçalhos de seção à esquerda */
+.section-head,.sec-head,.sec-head.center{text-align:left!important;margin-left:0!important;margin-right:0!important}
+.section-head{margin-bottom:clamp(40px,5vw,56px)!important}
+.section-head .eyebrow::after{display:none!important}
+.section-head p,.sec-head .lead,.sec-head.center .lead{margin-left:0!important;margin-right:0!important}
+.cta-row,.sec-cta{justify-content:flex-start!important}
+/* 9 Prova: números soltos com divisórias + logos em cartões num carrossel */
+.proof .stats{display:flex!important;flex-wrap:wrap;justify-content:flex-start!important;gap:24px 0!important;max-width:none!important;margin:0!important}
+.proof .stat{flex:1 1 0;min-width:200px;padding:4px 32px!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;text-align:left!important}
+.proof .stat:first-child{padding-left:0!important}
+.proof .stat+.stat{border-left:1px solid #d3d6db!important}
+.proof .stat::before{display:none!important}
+.proof .stat b{display:block;margin:0!important;font-size:clamp(40px,4vw,56px)!important;line-height:1!important;font-weight:800!important;letter-spacing:-.04em;color:#16181d!important}
+.proof .stat span{display:block;margin-top:10px!important;font-size:15px!important;font-weight:600;color:#6a707b!important;white-space:normal!important}
+.proof-title{text-align:left!important;justify-content:flex-start!important;margin-left:0!important}
+.proof-title::after{display:none!important}
+.logos-title{margin:48px 0 18px!important;text-align:left!important;font-size:13px!important;font-weight:700!important;letter-spacing:.12em!important;text-transform:uppercase;color:#6a707b!important}
+.marquee ul,.marquee-track{gap:16px!important}
+.marquee ul{padding-right:16px!important}
+.marquee li,.logo-card{flex:none;display:grid!important;place-items:center;width:auto!important;min-width:150px;height:76px!important;padding:0 24px!important;border:1px solid #e6e7ea!important;border-radius:16px!important;background:#fff!important;box-shadow:none!important}
+.marquee img,.logo-card img{max-height:40px!important;max-width:120px!important;width:auto!important;filter:none!important;opacity:1!important}
+/* 11 Diferenciais: título à esquerda + destaque escuro + 2×2 */
+.dif-layout{display:grid!important;grid-template-columns:minmax(0,.85fr) minmax(0,1.6fr)!important;gap:56px!important;align-items:start}
+.dif-intro{padding-top:0!important}
+.dif-lead{margin:16px 0 28px;font-size:17px;line-height:1.6;color:#6a707b}
+.difs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important}
+.dif{grid-column:auto!important;grid-row:auto;padding:24px!important}
+.dif.featured{grid-row:span 2!important;display:flex;flex-direction:column;justify-content:flex-end;background:#16181d!important;border-color:#16181d!important}
+.dif.featured h3{color:#fff!important}
+.dif.featured p{color:#c9ccd2!important}
+.dif h3{margin:16px 0 6px!important}
+.dif p{margin:0;font-size:15px!important;line-height:1.5!important}
+@media (max-width:980px){.dif-layout{grid-template-columns:1fr!important;gap:32px!important}.difs{grid-template-columns:repeat(2,minmax(0,1fr))!important}.dif.featured{grid-column:span 2!important;grid-row:auto!important}}
+@media (max-width:560px){.difs{grid-template-columns:1fr!important}.dif.featured{grid-column:auto!important}}
+/* 12 Faixa de CTA: faixa âmbar reta, antes do FAQ */
+main>section.band{padding:0!important;background:#f5a40c!important}
+.band-card{position:relative;max-width:none!important;margin:0!important;padding:56px 0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:hidden}
+.band-in{width:min(var(--page),100% - 2*var(--gutter))!important;max-width:none!important;margin:0 auto!important;display:flex!important;align-items:center;justify-content:space-between;gap:32px;padding:0!important}
+.band h2{color:#0e1013!important;margin:0!important}
+.band p{margin:10px 0 0!important;max-width:640px;font-size:17px;color:#3a2a05!important}
+@media (max-width:980px){.band-in{flex-direction:column;align-items:flex-start!important}}
+/* 13 Cotação (padrão B2 4.1.4): cinza, formulário à esquerda, texto + 3 selos à direita */
+#cotacao,#contato{background:#f5f5f3!important}
+.contact-grid,.contact{display:grid!important;grid-template-columns:1fr!important;gap:40px!important;align-items:center!important}
+@media (min-width:981px){.contact-grid,.contact{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)!important;gap:64px!important}.contact-grid>.lead-box,.contact>.lead-box{order:-1}}
+.cot-seals{display:flex;flex-wrap:wrap;gap:10px 24px;margin:28px 0 0;padding:0;list-style:none}
+.cot-seals li{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#16181d}
+.cot-seals svg{width:18px;height:18px;flex:none;color:#e08f00}
+/* 15 FAQ igual: 860px à esquerda, "+" que vira "−" */
+.faq-list,div.faq{max-width:860px!important;margin-left:0!important;margin-right:0!important}
+.faq details{border:1px solid #e6e7ea!important;border-radius:14px!important;background:#fff!important;box-shadow:none!important}
+.faq details[open]{border-color:#f5a40c!important}
+.faq summary{position:relative;display:block!important;padding:20px 64px 20px 22px!important}
+.faq summary .ico{display:none!important}
+.faq summary::after{content:"+"!important;position:absolute;right:20px;top:50%;left:auto;bottom:auto;width:28px!important;height:28px!important;margin:0!important;border:0!important;border-radius:50%!important;background:#f5f5f3;color:#16181d;display:grid;place-items:center;font-size:20px!important;font-weight:600!important;line-height:1!important;transform:translateY(-50%)!important}
+.faq details[open] summary::after{content:"\2212"!important;background:#fff1d6;color:#b87300;transform:translateY(-50%)!important}
+/* 15 Ícones iguais: 44px, cantos 12px, grafite com ícone âmbar */
+.app-num .ico,.dif .ico,svg.dif-ico{width:44px!important;height:44px!important;padding:11px!important;border-radius:12px!important;background:#16181d!important;color:#f5a40c!important}
+div.ico{width:44px!important;height:44px!important;padding:0!important;border-radius:12px!important;background:#16181d!important;color:#f5a40c!important;display:grid!important;place-items:center}
+div.ico svg{width:22px!important;height:22px!important;color:#f5a40c!important}
+.featured .ico,.dif.featured div.ico{background:#f5a40c!important;color:#0e1013!important}
+.dif.featured div.ico svg{color:#0e1013!important}
+/* 15 Cartões claros iguais: canto 16px, borda fina, sombra suave; hover sobe 4px com borda âmbar */
+.app,.dif:not(.featured),.seg,.pain{border-radius:16px!important;border:1px solid #e6e7ea!important;background:#fff!important;box-shadow:0 1px 2px rgba(14,16,19,.05)!important;transition:transform .25s ease,border-color .2s,box-shadow .25s}
+.app:hover,.dif:not(.featured):hover,.seg:hover,.pain:hover{transform:translateY(-4px)!important;border-color:#f5a40c!important;box-shadow:0 18px 34px -22px rgba(14,16,19,.35)!important}
+/* Têxtil: hero em 3 colunas (texto · foto · chat), sem a sobreposição antiga entre seções */
+main>section.hero{padding-bottom:64px!important}
+@media (min-width:1101px){.hero-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr) 300px!important;gap:40px!important;align-items:center!important}.hero-media{margin:0!important;aspect-ratio:4/5!important}.hero-media img{object-position:72% 50%!important}}
+@media (max-width:1100px){.hero-chat{order:2}.hero-media{order:3;margin-top:8px!important}}
+main>section:not(.hero)::before{border-radius:0!important}
+/* Ajustes da revisão: chips à esquerda, H2 dos diferenciais sem itálico, destaque com H3 igual, hero mais baixo */
+.segs{justify-content:flex-start!important;margin-left:0!important;margin-right:0!important;max-width:none!important}
+.dif-intro h2 em{font-style:normal!important;color:#b87300}
+.dif.featured h3{font-size:20px!important;line-height:1.25!important}
+.hero-inner{padding-top:40px!important;padding-bottom:48px!important}
+#segmentos>.wrap{border-top:0!important;padding-top:0!important}
+/* Prova no celular: números empilhados com divisória horizontal */
+@media (max-width:720px){.proof .stat{flex:1 1 100%!important;padding:16px 0!important;border-left:0!important;border-top:1px solid #d3d6db!important}.proof .stat:first-child{border-top:0!important;padding-top:0!important}}
 </style>
 </head>
 <body>
@@ -629,6 +721,7 @@ main .section-head p,main .head-left p,main .sec-head .lead,main .apps-head p,ma
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></g></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
     <symbol id="i-cal" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 2 4 6v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6l-8-4Z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/></symbol>
     <symbol id="i-factory" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 21V10l6 4V10l6 4V6h6v15H3Z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M7 17h2M12 17h2M17 17h1"/></symbol>
@@ -669,9 +762,8 @@ main .section-head p,main .head-left p,main .sec-head .lead,main .apps-head p,ma
 </header>
 
 <main id="topo">
-
 <!-- ===== HERO ===== -->
-<!-- APROVADO em 27/11/2026: header + hero (título, foto, 3 cards e selos, fundo com foto da confecção desfocada) ficam como estão. Não alterar sem pedido. -->
+<!-- APROVADO em 27/11/2026: header + hero (título, foto, 3 cards e selos, fundo com foto da confecção desfocada) ficam como estão. Não alterar sem pedido. Alterado em 30/11/2026 a pedido (padronização das 5 LPs): 2 CTAs no texto e a foto como coluna do meio. -->
 <section class="hero" aria-labelledby="h1">
   <div class="hero-bg" aria-hidden="true"><picture><source media="(max-width:760px)" srcset="assets/bg-hero-textil-mobile.webp"><img src="assets/bg-hero-textil.webp" alt="" width="1920" height="855" fetchpriority="high"></picture></div>
   <div class="wrap">
@@ -681,13 +773,17 @@ main .section-head p,main .head-left p,main .sec-head .lead,main .apps-head p,ma
         <h1 id="h1"><span class="y">Cada peça</span> sob controle, da etiqueta <span class="y">à expedição.</span>
           <span class="kw">RFID para a indústria têxtil</span></h1>
         <p class="sub">Etiquetas, leitores e sistema integrado ao seu ERP para acompanhar sua operação em um só projeto.</p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-x btn-slave-whats" data-cta="hero-primary">Solicite sua cotação <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <button type="button" class="btn btn-ghost btn-slave-whats" data-cta="hero-secondary"><svg aria-hidden="true"><use href="#i-search"/></svg>Identifique sua solução RFID</button>
+        </div>
+      </div>
         <figure class="hero-media">
           <picture>
             <source media="(max-width:760px)" srcset="assets/hero-rfid-textil-mobile.webp">
             <img src="assets/hero-rfid-textil.webp" alt="Arara de roupas com tag RFID sendo lida por coletor, com a confecção ao fundo: identificação por RFID e conferência de pedidos antes da expedição" width="1655" height="950" fetchpriority="high">
           </picture>
         </figure>
-      </div>
       <aside class="hero-chat" aria-label="Atendimento">
         <!-- SHORTCODE DO CHAT (plugin de atendimento) -->
         <div class="shortcode-slot" id="shortcode-chat">[atendimento_chat id="default"]</div>
@@ -711,13 +807,16 @@ main .section-head p,main .head-left p,main .sec-head .lead,main .apps-head p,ma
 </section>
 
 <!-- ===== CLIENTES E NÚMEROS ===== -->
-<section class="proof" aria-label="Clientes e números">
+<section class="bgs proof" aria-label="Clientes e números">
   <div class="wrap">
-    <p class="proof-title">Empresas que confiam na Smartx</p>
-  </div>
-  <!-- faixa 1: vestuário, calçado esportivo e uniformes (prioridade do briefing) -->
-  <div class="marquee">
-    <div class="marquee-track">
+    <div class="stats">
+      <div class="stat rv"><b>500+</b><span>clientes atendidos</span></div>
+      <div class="stat rv"><b>10M+</b><span>tags implantadas</span></div>
+      <div class="stat rv"><b>99,9%</b><span>de precisão</span></div>
+    </div>
+    <p class="logos-title">Empresas que confiam na Smartx</p>
+    <div class="marquee" aria-label="Logos de clientes">
+      <div class="marquee-track">
       <div class="logo-card"><img src="assets/clientes/renner.webp" alt="Renner" width="360" height="66"></div>
       <div class="logo-card"><img src="assets/clientes/riachuelo.webp" alt="Riachuelo" width="360" height="44"></div>
       <div class="logo-card"><img src="assets/clientes/havan.webp" alt="Havan" width="209" height="120"></div>
@@ -728,10 +827,6 @@ main .section-head p,main .head-left p,main .sec-head .lead,main .apps-head p,ma
       <div class="logo-card"><img src="assets/clientes/alsco.webp" alt="Alsco Uniformes" width="334" height="120"></div>
       <div class="logo-card"><img src="assets/clientes/id-logistics.webp" alt="ID Logistics" width="180" height="120"></div>
       <div class="logo-card"><img src="assets/clientes/o-boticario.webp" alt="O Boticário" width="325" height="120"></div>
-    </div>
-  </div>
-  <div class="marquee rev">
-    <div class="marquee-track">
       <div class="logo-card"><img src="assets/clientes/samsung.webp" alt="Samsung" width="360" height="119"></div>
       <div class="logo-card"><img src="assets/clientes/mercedes-benz.webp" alt="Mercedes-Benz" width="360" height="92"></div>
       <div class="logo-card"><img src="assets/clientes/nissan.webp" alt="Nissan" width="141" height="120"></div>
@@ -742,64 +837,8 @@ main .section-head p,main .head-left p,main .sec-head .lead,main .apps-head p,ma
       <div class="logo-card"><img src="assets/clientes/electrolux.webp" alt="Electrolux" width="360" height="56"></div>
       <div class="logo-card"><img src="assets/clientes/continental.webp" alt="Continental" width="360" height="66"></div>
       <div class="logo-card"><img src="assets/clientes/swift.webp" alt="Swift" width="360" height="85"></div>
-    </div>
-  </div>
-  <div class="wrap">
-    <div class="numbers">
-      <div class="num rv"><strong>500<span>+</span></strong><small>clientes atendidos</small></div>
-      <div class="num rv"><strong>10M<span>+</span></strong><small>tags implantadas</small></div>
-      <div class="num rv"><strong>99,9<span>%</span></strong><small>de precisão</small></div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== DORES + APLICAÇÕES ===== -->
-<section class="soft" id="aplicacoes" aria-labelledby="h-apps">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <span class="eyebrow">Onde a operação perde peças</span>
-      <h2 id="h-apps">Otimize sua <span class="o">operação têxtil</span> em cada etapa do fluxo</h2>
-      <p class="lead">Automatize inventários e conferências de roupas. Reduza erros e custos operacionais, com menos retrabalho entre produção, estoque e expedição.</p>
-    </div>
-    <div class="pains">
-      <div class="pain rv">Divergência entre estoque físico e sistema</div>
-      <div class="pain rv">Erro de separação de modelo, cor e tamanho</div>
-      <div class="pain rv">Inconsistência no envio e retorno de facções</div>
-      <div class="pain rv">Pedido expedido sem conferência peça a peça</div>
-    </div>
-    <div class="apps">
-      <figure class="apps-photo rv" style="margin:0">
-        <img src="assets/etiquetagem-na-origem.webp" alt="Etiqueta RFID aplicada na origem e lida no centro de distribuição e na loja" loading="lazy" width="1400" height="594">
-        <figcaption>Etiquetagem na origem: a peça sai da confecção com o código gravado e é lida no CD e na loja.</figcaption>
-      </figure>
-      <div class="apps-list">
-        <article class="app rv">
-          <div class="ico"><svg><use href="#i-swap"/></svg></div>
-          <span class="step">Produção</span>
-          <h3>Controle de facções</h3>
-          <p>Controle peças, estoques e movimentações entre facções. Registre o que sai para a facção e confira o que volta.</p>
-        </article>
-        <article class="app rv">
-          <div class="ico"><svg><use href="#i-boxes"/></svg></div>
-          <span class="step">Estoque</span>
-          <h3>Inventário automatizado</h3>
-          <p>Conte as peças com leitor móvel e compare com o saldo do sistema, apontando faltas e sobras.</p>
-        </article>
-        <article class="app rv">
-          <div class="ico"><svg><use href="#i-list"/></svg></div>
-          <span class="step">Separação</span>
-          <h3>Conferência de pedidos</h3>
-          <p>Valide modelo, cor, tamanho e quantidade antes de fechar a caixa.</p>
-        </article>
-        <article class="app rv">
-          <div class="ico"><svg><use href="#i-truck"/></svg></div>
-          <span class="step">Saída</span>
-          <h3>Expedição sem erro</h3>
-          <p>Registre a saída só do pedido conferido e evite envio errado ao cliente ou à loja.</p>
-        </article>
       </div>
     </div>
-    <div class="sec-cta rv"><button type="button" class="btn btn-x btn-slave-whats" data-cta="aplicacoes-cta">Solicite sua cotação <svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
   </div>
 </section>
 
@@ -948,7 +987,7 @@ main .section-head p,main .head-left p,main .sec-head .lead,main .apps-head p,ma
 </section>
 
 <!-- ===== TABELA TÉCNICA ===== -->
-<section id="mesa" aria-labelledby="h-mesa">
+<section class="bgw" id="mesa" aria-labelledby="h-mesa">
   <div class="wrap table-wrap">
     <div class="rv">
       <span class="eyebrow">Mesas de conferência</span>
@@ -971,25 +1010,53 @@ main .section-head p,main .head-left p,main .sec-head .lead,main .apps-head p,ma
   <div class="wrap sec-cta rv"><button type="button" class="btn btn-x btn-slave-whats" data-cta="mesa-cta">Identifique sua solução RFID <svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
 </section>
 
-<!-- ===== SEGMENTOS ===== -->
-<section class="soft" id="segmentos" aria-labelledby="h-seg">
+<!-- ===== DORES + APLICAÇÕES ===== -->
+<section class="bgs soft" id="aplicacoes" aria-labelledby="h-apps">
   <div class="wrap">
     <div class="sec-head rv">
-      <span class="eyebrow">Soluções para vestuário</span>
-      <h2 id="h-seg">RFID para confecções, marcas e redes de roupas</h2>
-      <p class="lead">Da fábrica de jeans ao CD de vestuário, o mesmo código acompanha a peça em toda a cadeia.</p>
+      <span class="eyebrow">Onde a operação perde peças</span>
+      <h2 id="h-apps">Otimize sua <span class="o">operação têxtil</span> em cada etapa do fluxo</h2>
+      <p class="lead">Automatize inventários e conferências de roupas. Reduza erros e custos operacionais, com menos retrabalho entre produção, estoque e expedição.</p>
     </div>
-    <div class="segs rv">
-      <span class="seg"><svg><use href="#i-factory"/></svg>Indústrias têxteis</span>
-      <span class="seg"><svg><use href="#i-shirt"/></svg>Confecções</span>
-      <span class="seg"><svg><use href="#i-jeans"/></svg>Fabricantes de jeans</span>
-      <span class="seg"><svg><use href="#i-bra"/></svg>Fabricantes de moda íntima</span>
-      <span class="seg"><svg><use href="#i-store"/></svg>Redes de lojas de roupas</span>
-      <span class="seg"><svg><use href="#i-warehouse"/></svg>CDs de vestuário</span>
-      <span class="seg"><svg><use href="#i-cart"/></svg>E-commerce de moda</span>
-      <span class="seg"><svg><use href="#i-layers"/></svg>Uniformes e enxoval</span>
+    <div class="pains">
+      <div class="pain rv">Divergência entre estoque físico e sistema</div>
+      <div class="pain rv">Erro de separação de modelo, cor e tamanho</div>
+      <div class="pain rv">Inconsistência no envio e retorno de facções</div>
+      <div class="pain rv">Pedido expedido sem conferência peça a peça</div>
     </div>
-    <div class="sec-cta rv"><button type="button" class="btn btn-x btn-slave-whats" data-cta="segmentos-cta">Solicite sua cotação <svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+    <div class="apps">
+      <figure class="apps-photo rv" style="margin:0">
+        <img src="assets/etiquetagem-na-origem.webp" alt="Etiqueta RFID aplicada na origem e lida no centro de distribuição e na loja" loading="lazy" width="1400" height="594">
+        <figcaption>Etiquetagem na origem: a peça sai da confecção com o código gravado e é lida no CD e na loja.</figcaption>
+      </figure>
+      <div class="apps-list">
+        <article class="app rv">
+          <div class="ico"><svg><use href="#i-swap"/></svg></div>
+          <span class="step">Produção</span>
+          <h3>Controle de facções</h3>
+          <p>Controle peças, estoques e movimentações entre facções. Registre o que sai para a facção e confira o que volta.</p>
+        </article>
+        <article class="app rv">
+          <div class="ico"><svg><use href="#i-boxes"/></svg></div>
+          <span class="step">Estoque</span>
+          <h3>Inventário automatizado</h3>
+          <p>Conte as peças com leitor móvel e compare com o saldo do sistema, apontando faltas e sobras.</p>
+        </article>
+        <article class="app rv">
+          <div class="ico"><svg><use href="#i-list"/></svg></div>
+          <span class="step">Separação</span>
+          <h3>Conferência de pedidos</h3>
+          <p>Valide modelo, cor, tamanho e quantidade antes de fechar a caixa.</p>
+        </article>
+        <article class="app rv">
+          <div class="ico"><svg><use href="#i-truck"/></svg></div>
+          <span class="step">Saída</span>
+          <h3>Expedição sem erro</h3>
+          <p>Registre a saída só do pedido conferido e evite envio errado ao cliente ou à loja.</p>
+        </article>
+      </div>
+    </div>
+    <div class="sec-cta rv"><button type="button" class="btn btn-x btn-slave-whats" data-cta="aplicacoes-cta">Solicite sua cotação <svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
   </div>
 </section>
 
@@ -1019,24 +1086,62 @@ main .section-head p,main .head-left p,main .sec-head .lead,main .apps-head p,ma
   </div>
 </section>
 
-<!-- ===== FRASE + DIFERENCIAIS ===== -->
-<section aria-labelledby="h-dif">
+<!-- ===== SEGMENTOS ===== -->
+<section class="bgw soft" id="segmentos" aria-labelledby="h-seg">
   <div class="wrap">
-    <p class="quote rv"><span>A próxima coleção</span> não pode esperar.</p>
-    <h2 id="h-dif" class="sec-head center" style="font-size:1.4rem;margin-bottom:28px">Por que a Smartx</h2>
+    <div class="sec-head rv">
+      <span class="eyebrow">Soluções para vestuário</span>
+      <h2 id="h-seg">RFID para confecções, marcas e redes de roupas</h2>
+      <p class="lead">Da fábrica de jeans ao CD de vestuário, o mesmo código acompanha a peça em toda a cadeia.</p>
+    </div>
+    <div class="segs rv">
+      <span class="seg"><svg><use href="#i-factory"/></svg>Indústrias têxteis</span>
+      <span class="seg"><svg><use href="#i-shirt"/></svg>Confecções</span>
+      <span class="seg"><svg><use href="#i-jeans"/></svg>Fabricantes de jeans</span>
+      <span class="seg"><svg><use href="#i-bra"/></svg>Fabricantes de moda íntima</span>
+      <span class="seg"><svg><use href="#i-store"/></svg>Redes de lojas de roupas</span>
+      <span class="seg"><svg><use href="#i-warehouse"/></svg>CDs de vestuário</span>
+      <span class="seg"><svg><use href="#i-cart"/></svg>E-commerce de moda</span>
+      <span class="seg"><svg><use href="#i-layers"/></svg>Uniformes e enxoval</span>
+    </div>
+    <div class="sec-cta rv"><button type="button" class="btn btn-x btn-slave-whats" data-cta="segmentos-cta">Solicite sua cotação <svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+  </div>
+</section>
+
+<!-- ===== FRASE + DIFERENCIAIS ===== -->
+<section class="bgs" aria-labelledby="h-dif" id="diferenciais">
+  <div class="wrap dif-layout">
+    <div class="dif-intro rv">
+      <span class="eyebrow">Por que a Smartx</span>
+      <h2 id="h-dif">A próxima coleção não pode esperar</h2>
+      <p class="dif-lead">Etiquetas, leitores e sistema da Smartx no mesmo projeto, da confecção à expedição.</p>
+      <button type="button" class="btn btn-x btn-slave-whats" data-cta="diferenciais-cta">Solicite sua cotação <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    </div>
     <div class="difs">
+      <div class="dif featured rv"><div class="ico"><svg><use href="#i-factory"/></svg></div><h3>Fabricação própria</h3><p>Equipamentos e tags especiais feitos pela Smartx.</p></div>
       <div class="dif rv"><div class="ico"><svg><use href="#i-calendar"/></svg></div><h3>Desde 2004 em RFID</h3><p>Especialista em identificação por radiofrequência.</p></div>
-      <div class="dif rv"><div class="ico"><svg><use href="#i-factory"/></svg></div><h3>Fabricação própria</h3><p>Equipamentos e tags especiais feitos pela Smartx.</p></div>
       <div class="dif rv"><div class="ico"><svg><use href="#i-chip"/></svg></div><h3>Solução completa</h3><p>Tags, equipamentos e sistema no mesmo projeto.</p></div>
       <div class="dif rv"><div class="ico"><svg><use href="#i-puzzle"/></svg></div><h3>Sistema modular</h3><p>Comece por uma etapa e amplie depois.</p></div>
       <div class="dif rv"><div class="ico"><svg><use href="#i-map"/></svg></div><h3>Cobertura nacional</h3><p>Técnicos nas principais cidades do país.</p></div>
     </div>
-    <div class="sec-cta rv"><button type="button" class="btn btn-x btn-slave-whats" data-cta="diferenciais-cta">Solicite sua cotação <svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+  </div>
+</section>
+
+<!-- ===== FAIXA DE CTA ===== -->
+<section class="band" aria-labelledby="band-title">
+  <div class="band-card">
+    <div class="band-in">
+      <div>
+        <h2 id="band-title">Confira cada peça antes da expedição</h2>
+        <p>Envie o tipo de peça, o volume e a etapa. A Smartx indica etiquetas, leitores e integração para a sua operação.</p>
+      </div>
+      <button type="button" class="btn btn-slave-whats" data-cta="faixa-cta">Solicite sua cotação <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    </div>
   </div>
 </section>
 
 <!-- ===== FAQ ===== -->
-<section class="soft" aria-labelledby="h-faq">
+<section class="bgw soft" aria-labelledby="h-faq">
   <div class="wrap">
     <div class="sec-head center rv">
       <span class="eyebrow">Perguntas frequentes</span>
@@ -1057,20 +1162,13 @@ main .section-head p,main .head-left p,main .sec-head .lead,main .apps-head p,ma
 </section>
 
 <!-- ===== CONTATO ===== -->
-<section class="dark" id="contato" aria-labelledby="h-contato">
+<section class="bgs" id="contato" aria-labelledby="h-contato">
   <div class="wrap contact">
     <div class="rv">
       <span class="eyebrow">Cotação</span>
       <h2 id="h-contato">Envie seu cenário e receba uma proposta RFID para a sua operação</h2>
-      <p class="lead">Quanto mais a gente souber da sua operação, mais certeira sai a proposta. Estes dados ajudam:</p>
-      <ul class="data">
-        <li><b>Tipo de peça</b><small>jeans, malha, calçado</small></li>
-        <li><b>Volume</b><small>peças por mês</small></li>
-        <li><b>Código atual</b><small>SKU ou EAN</small></li>
-        <li><b>Etapa</b><small>facção, estoque ou expedição</small></li>
-        <li><b>Sistema</b><small>ERP ou WMS usado</small></li>
-        <li><b>Divergências</b><small>onde erram hoje</small></li>
-      </ul>
+      <p class="lead">Conte como é a sua operação: tipo de peça, volume e etapa. A Smartx indica etiquetas, leitores e integração.</p>
+      <ul class="cot-seals" aria-label="Selos de confiança"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Desde 2004 em RFID</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Fabricação própria</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Cobertura técnica nacional</li></ul>
     </div>
     <div class="lead-box rv">
       <!-- SHORTCODE DO FORMULÁRIO (plugin). Decisão do cliente: sem formulário próprio e sem WhatsApp. -->
@@ -1078,7 +1176,6 @@ main .section-head p,main .head-left p,main .sec-head .lead,main .apps-head p,ma
     </div>
   </div>
 </section>
-
 </main>
 
 <!-- ===== RODAPÉ ===== -->
