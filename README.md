@@ -19,6 +19,8 @@ URL final prevista: `https://lp.smartx.com.br/rfid-industria-textil` (o `vercel.
 
 - **Header** no modelo da Safemine: barra branca fixa, filete âmbar→grafite no topo, logo preto, frase central com selo (some abaixo de 1024px) e botão "Ver as soluções" (decisão do cliente; leva a `#solucoes`). Sombra só depois de rolar. Sem menu.
 - **Largura do conteúdo**: 1320px, com margens de 24px no celular e 40px no desktop (`--page` e `--gutter` no fim do CSS). Header, seções e rodapé usam a mesma largura.
+- **CTAs** iguais nas 5: cantos de 12px, âmbar `#f5a40c` com texto grafite, ícone de 18px. Tamanhos: hero 56px (fonte 16px) · seções 52px (15px) · cards 44px (14px, branco com borda) · linha de tabela 36px (13px). Faixa âmbar usa o botão grafite. Bloco "CTAs" no fim do CSS (`--cta-*`).
+- **Tipografia** igual nas 5: Plus Jakarta Sans; H1 56px · H2 44px · H3 de card 20px, de linha de produto 25px, de painel 32px · texto 16px · texto de apoio 17px · eyebrow 12px (15px no hero). Bloco "Tipografia" no fim do CSS.
 - **Rodapé** em uma linha: © ano automático · endereço · política de privacidade · "Desenvolvido por B2 Marketing Industrial".
 
 ## Conversão (2 shortcodes + CTAs do plugin)
