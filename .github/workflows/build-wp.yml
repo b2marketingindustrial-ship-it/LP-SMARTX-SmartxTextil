@@ -1,0 +1,45 @@
+# Monta a landing page e publica a saída na branch `wp-build`.
+# O plugin B2 LP Publisher (WordPress) lê HTML + assets prontos dessa branch;
+# ele não roda build, por isso o index.html precisa ficar na raiz da branch.
+# A página é HTML estático: o "build" só copia os arquivos usados e troca
+# os caminhos "assets/..." por "/assets/..." (scripts/build-wp.py).
+name: Build para WordPress
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Uma build por vez; um push novo cancela a anterior em andamento.
+concurrency:
+  group: wp-build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Montagem e publicação em wp-build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Montar dist/ (falha se faltar algum arquivo referenciado)
+        run: python3 scripts/build-wp.py dist
+
+      - name: Publicar conteúdo de dist/ na raiz da branch wp-build
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          test -f dist/index.html
+          cd dist
+          # Repositório órfão só com a saída do build.
+          git init -b wp-build
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "build: ${GITHUB_REF_NAME}@${GITHUB_SHA::7}" -m "Origem: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/commit/${GITHUB_SHA}"
+          git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:wp-build

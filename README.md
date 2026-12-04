@@ -63,3 +63,9 @@ URL final prevista: `https://lp.smartx.com.br/rfid-industria-textil` (o `vercel.
 ```bash
 npx serve .
 ```
+
+## Deploy
+
+- **Vercel**: hospedagem estática pelo `vercel.json`.
+- **WordPress (branch `wp-build`)**: todo push na `main` roda o workflow `.github/workflows/build-wp.yml`, que executa `scripts/build-wp.py` e publica a saída na branch órfã `wp-build`, lida pelo plugin B2 LP Publisher. A saída tem o `index.html` na raiz, só os arquivos de `assets/` que a página usa, com caminhos absolutos (`/assets/...`), e `robots.txt` e `sitemap.xml`. O script falha se faltar algum arquivo referenciado.
+- Para conferir localmente: `python3 scripts/build-wp.py` gera `dist/` (fora do Git) e lista os arquivos de `assets/` sem uso na página.
