@@ -717,6 +717,10 @@ main>section:not(.hero)::before{border-radius:0!important}
 .cot-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .btn-dark{background:#16181d!important;color:#fff!important;box-shadow:0 14px 28px -14px rgba(0,0,0,.5)!important}
 .btn-dark:hover{background:#2b2f37!important}
+/* ===== Rodapé com site e contato (17/12/2026): em uma linha a partir de 1300px; entre 1024 e 1299px quebra centralizado ===== */
+.foot .foot-contact a{white-space:nowrap}
+@media (min-width:1024px){.foot>*{flex:none;white-space:nowrap}}
+@media (min-width:1024px) and (max-width:1299px){.foot{flex-wrap:wrap;justify-content:center!important;column-gap:28px!important;row-gap:8px!important}}
 </style>
 </head>
 <body>
@@ -759,7 +763,7 @@ main>section:not(.hero)::before{border-radius:0!important}
 <header class="site-header" data-header>
   <span class="head-line" aria-hidden="true"></span>
   <div class="head">
-    <a class="head-logo" href="#topo" aria-label="Smartx — início"><img src="assets/logo-smartx-preto.webp" alt="Smartx" width="744" height="119" fetchpriority="low"></a>
+    <a class="head-logo" href="https://www.smartx.com.br/" target="_blank" rel="noopener" aria-label="Site da Smartx (abre em nova aba)"><img src="assets/logo-smartx-preto.webp" alt="Smartx" width="744" height="119" fetchpriority="low"></a>
     <span class="head-tag"><span class="head-seal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Tecnologia RFID para o setor têxtil</span>
     <a class="btn-head" href="#solucoes" data-cta="header-solucoes">Ver as soluções</a>
   </div>
@@ -769,7 +773,7 @@ main>section:not(.hero)::before{border-radius:0!important}
 <!-- ===== HERO ===== -->
 <!-- APROVADO em 27/11/2026: header + hero (título, foto, 3 cards e selos, fundo com foto da confecção desfocada) ficam como estão. Não alterar sem pedido. Alterado em 30/11/2026 a pedido (padronização das 5 LPs): 2 CTAs no texto e a foto como coluna do meio. -->
 <section class="hero" aria-labelledby="h1">
-  <div class="hero-bg" aria-hidden="true"><picture><source media="(max-width:760px)" srcset="assets/bg-hero-textil-mobile.webp"><img src="assets/bg-hero-textil.webp" alt="" width="1920" height="855" fetchpriority="high"></picture></div>
+  <div class="hero-bg"><picture><source media="(max-width:760px)" srcset="assets/bg-hero-textil-mobile.webp"><img src="assets/bg-hero-textil.webp" alt="Peças de roupa com etiqueta RFID" width="1920" height="855" fetchpriority="high"></picture></div>
   <div class="wrap">
     <div class="hero-grid">
       <div class="hero-copy">
@@ -821,13 +825,13 @@ main>section:not(.hero)::before{border-radius:0!important}
     <p class="logos-title">Empresas que confiam na Smartx</p>
     <div class="marquee" aria-label="Logos de clientes">
       <div class="marquee-track">
-      <div class="logo-card"><img src="assets/clientes/renner.webp" alt="Renner" width="360" height="66"></div>
-      <div class="logo-card"><img src="assets/clientes/riachuelo.webp" alt="Riachuelo" width="360" height="44"></div>
-      <div class="logo-card"><img src="assets/clientes/havan.webp" alt="Havan" width="209" height="120"></div>
-      <div class="logo-card"><img src="assets/clientes/hm.webp" alt="H&amp;M" width="182" height="120"></div>
-      <div class="logo-card"><img src="assets/clientes/nike.webp" alt="Nike" width="230" height="120"></div>
-      <div class="logo-card"><img src="assets/clientes/new-balance.webp" alt="New Balance" width="219" height="120"></div>
-      <div class="logo-card"><img src="assets/clientes/fila.webp" alt="Fila" width="360" height="119"></div>
+      <div class="logo-card"><img src="assets/clientes/renner.webp" alt="Logo Renner" width="360" height="66"></div>
+      <div class="logo-card"><img src="assets/clientes/riachuelo.webp" alt="Logo Riachuelo" width="360" height="44"></div>
+      <div class="logo-card"><img src="assets/clientes/havan.webp" alt="Logo Havan" width="209" height="120"></div>
+      <div class="logo-card"><img src="assets/clientes/hm.webp" alt="Logo H&amp;M" width="182" height="120"></div>
+      <div class="logo-card"><img src="assets/clientes/nike.webp" alt="Logo Nike" width="230" height="120"></div>
+      <div class="logo-card"><img src="assets/clientes/new-balance.webp" alt="Logo New Balance" width="219" height="120"></div>
+      <div class="logo-card"><img src="assets/clientes/fila.webp" alt="Logo Fila" width="360" height="119"></div>
       <!-- 7 logos: a lista se repete uma vez para o carrossel não abrir espaço em telas largas -->
       <div class="logo-card" aria-hidden="true"><img src="assets/clientes/renner.webp" alt="" width="360" height="66"></div>
       <div class="logo-card" aria-hidden="true"><img src="assets/clientes/riachuelo.webp" alt="" width="360" height="44"></div>
@@ -862,7 +866,7 @@ main>section:not(.hero)::before{border-radius:0!important}
       <div>
         <span class="chip">Identificação</span>
         <h3>Etiquetas RFID para roupas</h3>
-        <p class="desc">Código único gravado e aplicado em cada peça de vestuário. Identificação de peças desde a confecção, com o tipo de etiqueta certo para cada produto.</p>
+        <p class="desc">Fornecedor de etiquetas RFID para roupas, vestuário e confecções, com fabricação própria. Código único gravado e aplicado em cada peça de vestuário. Identificação de peças desde a confecção, com o tipo de etiqueta certo para cada produto.</p>
         <ul class="feat"><li>Tag pendurada</li><li>Etiqueta costurável</li><li>Resistente à lavagem</li></ul>
         <button type="button" class="btn btn-sm btn-line line-cta btn-slave-whats" data-cta="solucoes-etiquetas" data-produto="Etiquetas RFID">Falar com especialista <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
       </div>
@@ -1090,7 +1094,7 @@ main>section:not(.hero)::before{border-radius:0!important}
   <div class="wrap">
     <div class="sec-head rv">
       <span class="eyebrow">Soluções para vestuário</span>
-      <h2 id="h-seg">RFID para confecções, marcas e redes de roupas</h2>
+      <h2 id="h-seg">RFID para confecções, calçados, marcas e redes de varejo de moda</h2>
       <p class="lead">Da fábrica de jeans ao CD de vestuário, o mesmo código acompanha a peça em toda a cadeia.</p>
     </div>
     <div class="segs rv">
@@ -1181,8 +1185,9 @@ main>section:not(.hero)::before{border-radius:0!important}
 <!-- ===== RODAPÉ ===== -->
 <footer class="site-footer">
   <div class="foot">
-    <p>© <span id="ano">2026</span> Smartx. Todos os direitos reservados.</p>
+    <p>© <span id="ano">2026</span> Smartx · <a href="https://www.smartx.com.br/" target="_blank" rel="noopener">smartx.com.br</a></p>
     <address><svg aria-hidden="true"><use href="#i-map"/></svg><span>R. Gastão da Cunha, 49 - Vila Paulista, São Paulo - SP, <span class="nw">04361-090</span></span></address>
+    <p class="foot-contact"><a href="tel:+551150348111">(11) 5034-8111</a> · <a href="mailto:smartx@smartx.com.br">smartx@smartx.com.br</a></p>
     <p><a href="https://www.smartx.com.br/politica-de-privacidade" data-privacy target="_blank" rel="noopener noreferrer">Política de privacidade</a></p>
     <p>Desenvolvido por <a href="https://b2marketingindustrial.com.br" target="_blank" rel="noopener noreferrer">B2 Marketing Industrial</a></p>
   </div>
