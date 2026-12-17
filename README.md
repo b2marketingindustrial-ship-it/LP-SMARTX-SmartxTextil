@@ -6,9 +6,17 @@ URL final prevista: `https://lp.smartx.com.br/rfid-industria-textil` (o `vercel.
 
 ## Estrutura
 
-- `index.html` — página única, autocontida (HTML + CSS + JS inline). Dependência externa: Google Fonts (Sora + Inter).
+- `index.html` — página única, autocontida (HTML + CSS + JS inline). Sem dependência externa: a fonte Plus Jakarta Sans vai em `assets/fonts/`.
 - `assets/` — imagens em WebP (fotos de produto e logos de clientes vindos do site smartx.com.br).
 - `vercel.json` — hospedagem estática na Vercel.
+
+
+## Desempenho (17/12/2026)
+
+- Fonte **Plus Jakarta Sans** servida com a página (`assets/fonts/`, variável 400–800, latin e latin-ext; licença OFL), com `preload` e `@font-face` no início do `<style>`. Antes vinha do Google Fonts e bloqueava a renderização (~0,8 s).
+- O topo não usa mais a animação de entrada: o H1 é o LCP e só aparecia depois do JavaScript. No Lighthouse mobile local (LP 3), FCP foi de 3,0 s para 1,3 s e LCP de 3,1 s para 2,0 s.
+- Logo do header em `logo-smartx-preto-400.webp` (400×64); o original de 744px segue no JSON-LD.
+- No WordPress (`lps.187-127-0-159.sslip.io`) o desempenho fica no vermelho por causa do servidor e dos plugins, não da página: Apache sem gzip/brotli e em HTTP/1.1, jQuery e `b2-suite/chat.js` no `<head>` sem `defer`, e GTM + 2 gtag + pixel da Meta carregados de imediato.
 
 ## Decisões do cliente
 
