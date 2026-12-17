@@ -13,6 +13,7 @@ URL final prevista: `https://lp.smartx.com.br/rfid-industria-textil` (o `vercel.
 ## Decisões do cliente
 
 - Sem menu, sem botão flutuante de WhatsApp e sem formulário próprio.
+- Logos (17/12/2026): só clientes de confecção e varejo de moda: Renner, Riachuelo, Havan, H&M, Nike, New Balance e Fila. Saíram os de outros setores (Alsco, ID Logistics, O Boticário, Samsung, Mercedes-Benz, Nissan, Globo, Embraer, LATAM, JBS, Electrolux, Continental, Swift); os arquivos continuam em `assets/clientes/`. Como 7 cartões não cobrem uma tela larga, a lista aparece duas vezes no HTML (a cópia com `aria-hidden`).
 - Header e hero aprovados em 27/11/2026. O botão do header continua "Ver as soluções" (leva a `#solucoes`), por decisão registrada na revisão do padrão B2.
 
 ## Padrão B2 (igual nas 5 LPs da Smartx)
